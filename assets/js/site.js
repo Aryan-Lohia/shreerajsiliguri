@@ -54,21 +54,21 @@ function countOf(id){ return CATALOG.filter(p => p.type === id).length; }
 
 function tile(p){
   const pl = priceLabel(p);
-  const bulkPrice = /quote|request/i.test(pl);
+  const quote = /quote|request/i.test(pl);
   const img = tMeta(p.type).img;
   return '<article class="tile t-' + esc(p.type) + '">' +
     '<div class="ph"><img src="' + img + '" alt="' + esc(tName(p.type)) + ' range (illustrative preview)" loading="lazy" decoding="async">' +
-      '<span class="pill-price' + (bulkPrice ? " bulk" : "") + '">' + esc(pl) + "</span>" +
-      (p.bulk && !/quote/i.test(pl) ? '<span class="pill-bulk">Bulk friendly</span>' : "") +
+      (p.bulk ? '<span class="pill-bulk">Bulk friendly</span>' : "") +
     "</div>" +
     '<div class="tbody">' +
       '<div class="sub">' + esc(tName(p.type)) + " · " + esc(p.cat) + "</div>" +
       "<h4>" + esc(p.name) + "</h4>" +
+      '<p class="price' + (quote ? " quote" : "") + '">' + esc(pl) + "</p>" +
       '<p class="models">' + esc(p.models) + "</p>" +
       '<p class="mat">' + esc(p.material) + "</p>" +
       '<div class="acts">' +
-        '<a class="a-wa" target="_blank" rel="noopener noreferrer" href="' + waLink(productMsg(p)) + '" aria-label="WhatsApp inquiry for ' + esc(p.name) + '">' + WA_ICON + "Quick WhatsApp Inquiry</a>" +
-        '<a class="a-nk" target="_blank" rel="noopener noreferrer" href="' + esc(p.url) + '" aria-label="View ' + esc(p.name) + ' on Nilkamal (opens in a new tab)">View on Nilkamal ↗</a>' +
+        '<a class="a-wa" target="_blank" rel="noopener noreferrer" href="' + waLink(productMsg(p)) + '" aria-label="WhatsApp inquiry for ' + esc(p.name) + '">' + WA_ICON + '<span class="lbl-full">WhatsApp</span><span class="lbl-short">WhatsApp</span></a>' +
+        '<a class="a-nk" target="_blank" rel="noopener noreferrer" href="' + esc(p.url) + '" aria-label="View ' + esc(p.name) + ' on Nilkamal (opens in a new tab)"><span class="lbl-full">Nilkamal ↗</span><span class="lbl-short">Nilkamal ↗</span></a>' +
       "</div>" +
     "</div></article>";
 }
