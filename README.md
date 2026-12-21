@@ -1,6 +1,6 @@
 # Shree Raj Siliguri
 
-Multi-page static website for **Shree Raj Siliguri** — Shree Raj Furniture (est. 2005) and Shree Raj Enterprises (est. 2006), authorised Nilkamal dealership / distributor in Siliguri, West Bengal.
+Multi-page static website for **Shree Raj Siliguri** — Shree Raj Furniture (est. 2005) and Shree Raj Enterprises (est. 2006), authorised Nilkamal dealership / distributor in Siliguri, West Bengal. The visual design is a warm, homely furniture-showroom theme with linen backgrounds, serif headings and terracotta accents.
 
 ## Pages
 
